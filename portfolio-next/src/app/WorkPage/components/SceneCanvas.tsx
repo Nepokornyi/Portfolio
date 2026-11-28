@@ -4,6 +4,7 @@ import { useSceneCursorPosition } from '@/app/WorkPage/hooks/useSceneCursorPosit
 import { CursorPosition } from '@/app/WorkPage/lib/sceneCursor'
 
 export type SceneBaseLayout = {
+    page: string
     idleCursor: CursorPosition | null
     showPointer: boolean
 }

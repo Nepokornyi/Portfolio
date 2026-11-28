@@ -1,3 +1,4 @@
+import { LANDSCAPE_PAGE, PORTRAIT_PAGE } from '@/app/WorkPage/lib/scenePage'
 import { FeedToken, SceneLayout, TradeTab } from './types'
 
 export const TICK_MS = 100
@@ -115,7 +116,7 @@ export const TRADE_TABS: TradeTab[] = [
 ]
 
 export const LANDSCAPE_LAYOUT: SceneLayout = {
-    page: 'gap-[0.7em] p-[0.9em]',
+    page: LANDSCAPE_PAGE,
     body: 'flex-row scene-stacked:flex-col',
     panelGap: 'gap-[0.7em]',
     feed: 'w-[30%] shrink-0 scene-stacked:w-auto',
@@ -128,7 +129,7 @@ export const LANDSCAPE_LAYOUT: SceneLayout = {
 }
 
 export const PORTRAIT_LAYOUT: SceneLayout = {
-    page: 'gap-[0.5em] p-[0.6em]',
+    page: PORTRAIT_PAGE,
     body: 'flex-col',
     panelGap: 'gap-[0.5em]',
     feed: 'flex-1',

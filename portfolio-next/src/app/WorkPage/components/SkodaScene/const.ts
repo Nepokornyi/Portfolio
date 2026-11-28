@@ -1,3 +1,4 @@
+import { LANDSCAPE_PAGE, PORTRAIT_PAGE } from '@/app/WorkPage/lib/scenePage'
 import { CarModel, ModelId, Paint, PaintId, SceneLayout } from './types'
 
 export const TICK_MS = 100
@@ -56,10 +57,11 @@ export const PAINTS: Record<PaintId, Paint> = {
 }
 
 export const LANDSCAPE_LAYOUT: SceneLayout = {
+    page: LANDSCAPE_PAGE,
     body: 'flex-row scene-stacked:flex-col',
-    preview: 'w-[60%] p-[2em] scene-stacked:w-auto scene-stacked:flex-1',
+    preview: 'w-[60%] p-[1.2em] scene-stacked:w-auto scene-stacked:flex-1',
     carArea: '',
-    panel: 'w-[40%] border-l p-[1.4em] scene-stacked:w-auto scene-stacked:min-h-[26em] scene-stacked:flex-1 scene-stacked:border-l-0 scene-stacked:border-t scene-stacked:px-[calc((100%-40em)/2)]',
+    panel: 'flex-1 p-[0.9em] scene-stacked:min-h-[25em] scene-stacked:px-[calc((100%-40em)/2)]',
     modelList: 'flex-col gap-[0.4em]',
     modelOption: 'h-[2.6em] items-center justify-between px-[0.8em]',
     summary: 'scene-stacked:justify-center',
@@ -69,11 +71,12 @@ export const LANDSCAPE_LAYOUT: SceneLayout = {
 }
 
 export const PORTRAIT_LAYOUT: SceneLayout = {
+    page: PORTRAIT_PAGE,
     body: 'flex-col',
     preview:
-        'h-[13em] shrink-0 p-[1em] scene-tall:h-auto scene-tall:max-h-[30em] scene-tall:flex-1 scene-tall:justify-center',
+        'h-[12em] shrink-0 p-[0.6em] scene-tall:h-auto scene-tall:max-h-[30em] scene-tall:flex-1 scene-tall:justify-center',
     carArea: 'scene-tall:max-h-[11em]',
-    panel: 'flex-1 border-t px-[1.2em] pb-[1.2em] pt-[1em] scene-tall:min-h-fit',
+    panel: 'flex-1 p-[0.6em] scene-tall:min-h-fit',
     modelList:
         'flex-row gap-[0.5em] scene-tall:flex-col scene-tall:gap-[0.4em]',
     modelOption:

@@ -17,7 +17,7 @@ export const SummaryPanel = ({
     className = '',
 }: SummaryPanelProps) => (
     <div
-        className={`flex flex-col border-primary-hairline bg-white/[0.03] py-[1.4em] ${className}`}
+        className={`flex flex-col border border-primary-hairline bg-white/[0.03] py-[1em] ${className}`}
     >
         <span className="mb-[0.64em] font-bold text-white">Your mortgage</span>
 

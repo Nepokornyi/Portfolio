@@ -38,16 +38,16 @@ export const ConfiguratorWindow = ({
         cursor={frame.cursor}
         className={className}
     >
-        <div className={`flex h-full ${layout.body}`}>
+        <div className={`flex h-full ${layout.page} ${layout.body}`}>
             <CarPreview
                 model={frame.model}
                 paint={frame.paint}
-                className={layout.preview}
+                className={`border border-primary-hairline ${layout.preview}`}
                 carAreaClassName={layout.carArea}
             />
 
             <div
-                className={`flex min-h-0 min-w-0 flex-col border-primary-hairline ${layout.panel}`}
+                className={`flex min-h-0 min-w-0 flex-col border border-primary-hairline ${layout.panel}`}
             >
                 {frame.isSummaryShown ? (
                     <ConfigurationSummary

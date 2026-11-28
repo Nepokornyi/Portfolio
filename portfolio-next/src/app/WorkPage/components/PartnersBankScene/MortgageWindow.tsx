@@ -44,16 +44,18 @@ export const MortgageWindow = ({
             cursor={frame.cursor}
             className={className}
         >
-            <div className={`flex h-full ${layout.body}`}>
-                <div className={`flex flex-col ${layout.main}`}>
+            <div className={`flex h-full ${layout.page} ${layout.body}`}>
+                <div
+                    className={`flex min-w-0 flex-col border border-primary-hairline ${layout.main}`}
+                >
                     <Stepper
                         completedSteps={frame.completedSteps}
-                        className="px-[1em] pt-[1.4em]"
+                        className="px-[0.4em] pt-[1em]"
                     />
 
                     <div
                         key={content.step}
-                        className={`flex flex-col gap-[1.1em] px-[2em] pt-[1.6em] motion-safe:animate-fade-in-up ${layout.step}`}
+                        className={`flex flex-col gap-[1.1em] px-[1.2em] pt-[1.6em] motion-safe:animate-fade-in-up ${layout.step}`}
                     >
                         {!frame.isApproved && (
                             <span className="text-[1.15em] font-bold leading-tight text-white">
@@ -65,7 +67,7 @@ export const MortgageWindow = ({
                         </div>
                     </div>
 
-                    <div className="flex h-[4.4em] shrink-0 items-center justify-end px-[2em]">
+                    <div className="flex h-[4em] shrink-0 items-center justify-end px-[1.2em]">
                         {primaryButton && (
                             <SceneButton
                                 isPressed={primaryButton.isPressed}

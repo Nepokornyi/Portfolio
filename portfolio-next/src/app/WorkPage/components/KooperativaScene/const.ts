@@ -1,3 +1,4 @@
+import { LANDSCAPE_PAGE, PORTRAIT_PAGE } from '@/app/WorkPage/lib/scenePage'
 import {
     DashboardRange,
     RangeOption,
@@ -211,7 +212,7 @@ export const RANGE_OPTIONS: RangeOption[] = [
 ]
 
 export const LANDSCAPE_LAYOUT: SceneLayout = {
-    page: 'gap-[0.7em] p-[0.9em]',
+    page: LANDSCAPE_PAGE,
     panelPadding: 'px-[0.8em] py-[0.6em]',
     showSources: true,
     statGrid: 'grid-cols-4 gap-[0.7em]',
@@ -229,7 +230,7 @@ export const LANDSCAPE_LAYOUT: SceneLayout = {
 }
 
 export const PORTRAIT_LAYOUT: SceneLayout = {
-    page: 'gap-[0.5em] p-[0.6em]',
+    page: PORTRAIT_PAGE,
     panelPadding: 'px-[0.6em] py-[0.4em]',
     showSources: false,
     statGrid: 'grid-cols-2 gap-[0.5em]',
