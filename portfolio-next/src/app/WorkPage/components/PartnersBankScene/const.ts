@@ -1,3 +1,4 @@
+import { LANDSCAPE_PAGE, PORTRAIT_PAGE } from '@/app/WorkPage/lib/scenePage'
 import { formatCrowns } from '@/app/WorkPage/lib/format'
 import { SceneLayout, SliderMark, StepId } from './types'
 
@@ -75,11 +76,12 @@ export const ID_CHECKS = [
 ]
 
 export const LANDSCAPE_LAYOUT: SceneLayout = {
+    page: LANDSCAPE_PAGE,
     body: 'flex-row scene-stacked:flex-col',
     main: 'flex-1 scene-stacked:flex-none scene-stacked:px-[calc((100%-40em)/2)]',
     step: 'flex-1 scene-stacked:flex-none scene-stacked:min-h-[18.9em]',
     summary:
-        'w-[36%] border-l px-[1.4em] scene-stacked:w-auto scene-stacked:flex-1 scene-stacked:justify-center scene-stacked:border-l-0 scene-stacked:border-t scene-stacked:px-[calc((100%-40em)/2+2em)]',
+        'w-[36%] px-[1em] scene-stacked:w-auto scene-stacked:flex-1 scene-stacked:justify-center scene-stacked:px-[calc((100%-40em)/2+1.2em)]',
     summaryRowList: 'flex-1 scene-stacked:contents',
     summaryRow: 'max-h-[4em] scene-roomy:flex-1',
     idleCursor: { x: 44, y: 78 },
@@ -87,10 +89,11 @@ export const LANDSCAPE_LAYOUT: SceneLayout = {
 }
 
 export const PORTRAIT_LAYOUT: SceneLayout = {
+    page: PORTRAIT_PAGE,
     body: 'flex-col',
     main: 'flex-1 scene-tall:flex-none',
     step: 'flex-1 scene-tall:flex-none scene-tall:min-h-[19.6em]',
-    summary: 'hidden flex-1 justify-center border-t px-[2em] scene-tall:flex',
+    summary: 'hidden flex-1 justify-center px-[1.2em] scene-tall:flex',
     summaryRowList: 'contents',
     summaryRow: 'max-h-[5em] flex-1',
     idleCursor: null,

@@ -86,7 +86,6 @@ export type SceneFrame = {
 }
 
 export type SceneLayout = SceneBaseLayout & {
-    page: string
     body: string
     panelGap: string
     feed: string

@@ -1,3 +1,4 @@
+import { LANDSCAPE_PAGE, PORTRAIT_PAGE } from '@/app/WorkPage/lib/scenePage'
 import {
     PaymentMethod,
     PaymentMethodId,
@@ -46,9 +47,10 @@ export const TERMS: Term[] = [
 ]
 
 export const LANDSCAPE_LAYOUT: SceneLayout = {
+    page: LANDSCAPE_PAGE,
     body: 'flex-row scene-stacked:flex-col',
-    order: 'w-[55%] p-[1.6em] scene-stacked:w-auto scene-stacked:grow-[7] scene-stacked:basis-0 scene-stacked:px-[calc((100%-40em)/2)]',
-    panel: 'w-[45%] border-l p-[1.6em] scene-stacked:w-auto scene-stacked:grow-[5] scene-stacked:basis-0 scene-stacked:border-l-0 scene-stacked:border-t scene-stacked:px-[calc((100%-40em)/2)]',
+    order: 'w-[55%] p-[0.9em] scene-stacked:w-auto scene-stacked:grow-[7] scene-stacked:basis-0 scene-stacked:px-[calc((100%-40em)/2)]',
+    panel: 'flex-1 p-[0.9em] scene-stacked:grow-[5] scene-stacked:px-[calc((100%-40em)/2)]',
     productCard: 'flex-col gap-[0.8em] p-[1em] scene-roomy:grow',
     productPicture:
         'h-[10em] max-h-[16em] p-[0.6em] scene-roomy:h-auto scene-roomy:min-h-[7em] scene-roomy:basis-[7em] scene-roomy:grow scene-stacked:max-h-[19em]',
@@ -62,9 +64,10 @@ export const LANDSCAPE_LAYOUT: SceneLayout = {
 }
 
 export const PORTRAIT_LAYOUT: SceneLayout = {
+    page: PORTRAIT_PAGE,
     body: 'flex-col',
-    order: 'shrink-0 px-[1.2em] py-[0.9em] scene-tall:min-h-fit scene-tall:flex-1',
-    panel: 'flex-1 border-t px-[1.2em] py-[0.9em]',
+    order: 'shrink-0 p-[0.6em] scene-tall:min-h-fit scene-tall:flex-1',
+    panel: 'flex-1 p-[0.6em]',
     productCard:
         'flex-row items-center gap-[0.9em] p-[0.6em] scene-tall:grow scene-tall:flex-col scene-tall:items-stretch scene-tall:gap-[0.8em] scene-tall:p-[1em]',
     productPicture:

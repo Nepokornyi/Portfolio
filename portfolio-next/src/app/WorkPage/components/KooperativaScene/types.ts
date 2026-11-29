@@ -108,7 +108,6 @@ export type SceneFrame = {
 }
 
 export type SceneLayout = SceneBaseLayout & {
-    page: string
     panelPadding: string
     showSources: boolean
     statGrid: string

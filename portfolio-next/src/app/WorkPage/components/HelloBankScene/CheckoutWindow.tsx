@@ -60,8 +60,10 @@ export const CheckoutWindow = ({
         cursor={frame.cursor}
         className={className}
     >
-        <div className={`flex h-full ${layout.body}`}>
-            <div className={`flex min-h-0 min-w-0 flex-col ${layout.order}`}>
+        <div className={`flex h-full ${layout.page} ${layout.body}`}>
+            <div
+                className={`flex min-h-0 min-w-0 flex-col border border-primary-hairline ${layout.order}`}
+            >
                 <div className="flex shrink-0 items-baseline justify-between gap-[0.6em]">
                     <span className="text-[1.15em] font-bold leading-tight text-white">
                         Checkout
@@ -87,7 +89,7 @@ export const CheckoutWindow = ({
             </div>
 
             <div
-                className={`flex min-h-0 min-w-0 flex-col border-primary-hairline ${layout.panel}`}
+                className={`flex min-h-0 min-w-0 flex-col border border-primary-hairline ${layout.panel}`}
             >
                 <SectionLabel>Hello bank! instalments</SectionLabel>
                 <PanelView panel={frame.panel} />
