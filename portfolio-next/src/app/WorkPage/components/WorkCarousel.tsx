@@ -24,7 +24,7 @@ export const WorkCarousel = ({
             <Glow
                 color="rgba(5, 106, 225, 0.55)"
                 blur="blur-[120px]"
-                className="-inset-8 lg:right-1/2"
+                className="-inset-8 lg:left-1/2"
             />
 
             <div
