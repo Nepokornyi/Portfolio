@@ -1,7 +1,8 @@
 'use client'
 
-import { ComponentType, useRef } from 'react'
+import { ComponentType, useContext, useRef } from 'react'
 import { useStepLoop } from '@/app/hooks/useStepLoop'
+import { SlideActiveContext } from '@/app/WorkPage/context/SlideActiveContext'
 
 type SceneLoopProps<Frame, Layout> = {
     label: string
@@ -25,7 +26,14 @@ export const SceneLoop = <Frame, Layout>({
     portraitLayout,
 }: SceneLoopProps<Frame, Layout>) => {
     const containerRef = useRef<HTMLDivElement>(null)
-    const { step, loop } = useStepLoop(containerRef, loopTicks, tickMs, holdMs)
+    const isSlideActive = useContext(SlideActiveContext)
+    const { step, loop } = useStepLoop(
+        containerRef,
+        loopTicks,
+        tickMs,
+        holdMs,
+        isSlideActive,
+    )
     const frame = getFrame(step)
 
     return (

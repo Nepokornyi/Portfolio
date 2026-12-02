@@ -1,6 +1,7 @@
 import { ReactNode, RefObject } from 'react'
 import { Glow } from '@/components/Glow/Glow'
 import { WorkSlideLines } from '@/app/WorkPage/components/WorkSlideLines'
+import { SlideActiveContext } from '@/app/WorkPage/context/SlideActiveContext'
 
 type CarouselSlide = {
     label: string
@@ -64,7 +65,9 @@ export const WorkCarousel = ({
                                     isActive ? 'opacity-100' : 'opacity-0'
                                 }`}
                             >
-                                {content}
+                                <SlideActiveContext value={isActive}>
+                                    {content}
+                                </SlideActiveContext>
                             </div>
                         )
                     })}
