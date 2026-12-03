@@ -44,7 +44,7 @@ export const WorkCarousel = ({
                 aria-roledescription="carousel"
                 aria-label="Projects"
                 tabIndex={0}
-                className="flex h-full overflow-x-auto snap-x snap-mandatory overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                className="flex h-full overflow-x-auto snap-x snap-mandatory overscroll-x-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
                 <div className="sticky left-0 -mr-[100%] grid w-full shrink-0">
                     {slides.map(({ label, content }, index) => {
