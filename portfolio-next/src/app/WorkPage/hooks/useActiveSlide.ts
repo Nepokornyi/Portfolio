@@ -1,6 +1,9 @@
 import { RefObject, useEffect, useRef, useState } from 'react'
 import { usePrefersReducedMotion } from '@/app/hooks/useShouldAnimate'
 
+const getScrolledIndex = (track: HTMLElement) =>
+    Math.round(track.scrollLeft / track.clientWidth)
+
 export const useActiveSlide = (trackRef: RefObject<HTMLElement | null>) => {
     const [activeIndex, setActiveIndex] = useState(0)
     const targetIndexRef = useRef<number | null>(null)
@@ -11,10 +14,8 @@ export const useActiveSlide = (trackRef: RefObject<HTMLElement | null>) => {
         const track = trackRef.current
         if (!track) return
 
+        settledIndexRef.current = getScrolledIndex(track)
         const browserFiresScrollEnd = 'onscrollend' in window
-
-        const getScrolledIndex = () =>
-            Math.round(track.scrollLeft / track.clientWidth)
 
         const limitToOneSlideFromSettled = (index: number) => {
             if (!browserFiresScrollEnd) return index
@@ -29,7 +30,7 @@ export const useActiveSlide = (trackRef: RefObject<HTMLElement | null>) => {
         }
 
         const updateActiveIndex = () => {
-            const scrolledIndex = getScrolledIndex()
+            const scrolledIndex = getScrolledIndex(track)
             const targetIndex = targetIndexRef.current
             if (targetIndex === null) {
                 setActiveIndex(limitToOneSlideFromSettled(scrolledIndex))
@@ -39,7 +40,7 @@ export const useActiveSlide = (trackRef: RefObject<HTMLElement | null>) => {
         }
 
         const settleAtScrollEnd = () => {
-            const scrolledIndex = getScrolledIndex()
+            const scrolledIndex = getScrolledIndex(track)
             // A swipe can stop the scroll before it reaches the target
             const settledIndex =
                 targetIndexRef.current === null
@@ -64,7 +65,7 @@ export const useActiveSlide = (trackRef: RefObject<HTMLElement | null>) => {
 
     const scrollToSlide = (index: number) => {
         const track = trackRef.current
-        if (!track) return
+        if (!track || index === getScrolledIndex(track)) return
 
         targetIndexRef.current = index
         setActiveIndex(index)
