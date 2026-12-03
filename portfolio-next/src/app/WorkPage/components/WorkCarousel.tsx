@@ -62,7 +62,9 @@ export const WorkCarousel = ({
                                         : fadeOutTiming
                                 }
                                 className={`col-start-1 row-start-1 transition-opacity motion-reduce:transition-none ${
-                                    isActive ? 'opacity-100' : 'opacity-0'
+                                    isActive
+                                        ? 'opacity-100'
+                                        : 'opacity-0 [&_*]:[animation-play-state:paused]'
                                 }`}
                             >
                                 <SlideActiveContext value={isActive}>

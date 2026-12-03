@@ -1,7 +1,7 @@
 import React from 'react'
 import Image, { StaticImageData } from 'next/image'
 import { FlexContainer } from '@/components/FlexContainer/FlexContainer'
-import { sceneBoxLayoutClassName } from '@/app/WorkPage/components/WorkScenePreview'
+import { sceneBoxLayoutClassName } from '@/app/WorkPage/lib/slideLayout'
 
 type WorkImageProps = {
     image: StaticImageData
