@@ -4,37 +4,61 @@ import { usePrefersReducedMotion } from '@/app/hooks/useShouldAnimate'
 export const useActiveSlide = (trackRef: RefObject<HTMLElement | null>) => {
     const [activeIndex, setActiveIndex] = useState(0)
     const targetIndexRef = useRef<number | null>(null)
+    const settledIndexRef = useRef(0)
     const prefersReducedMotion = usePrefersReducedMotion()
 
     useEffect(() => {
         const track = trackRef.current
         if (!track) return
 
+        const browserFiresScrollEnd = 'onscrollend' in window
+
         const getScrolledIndex = () =>
             Math.round(track.scrollLeft / track.clientWidth)
 
-        const updateActiveIndex = () => {
-            const scrolledIndex = getScrolledIndex()
-            const isOnTheWayToTarget =
-                targetIndexRef.current !== null &&
-                targetIndexRef.current !== scrolledIndex
-            if (isOnTheWayToTarget) return
-
-            targetIndexRef.current = null
-            setActiveIndex(scrolledIndex)
+        const limitToOneSlideFromSettled = (index: number) => {
+            if (!browserFiresScrollEnd) return index
+            const settledIndex = settledIndexRef.current
+            return Math.min(Math.max(index, settledIndex - 1), settledIndex + 1)
         }
 
-        // A swipe can stop the scroll before it reaches the target
-        const syncWithScrollPosition = () => {
+        const settleOn = (index: number) => {
             targetIndexRef.current = null
-            setActiveIndex(getScrolledIndex())
+            settledIndexRef.current = index
+            setActiveIndex(index)
+        }
+
+        const updateActiveIndex = () => {
+            const scrolledIndex = getScrolledIndex()
+            const targetIndex = targetIndexRef.current
+            if (targetIndex === null) {
+                setActiveIndex(limitToOneSlideFromSettled(scrolledIndex))
+            } else if (targetIndex === scrolledIndex) {
+                settleOn(scrolledIndex)
+            }
+        }
+
+        const settleAtScrollEnd = () => {
+            const scrolledIndex = getScrolledIndex()
+            // A swipe can stop the scroll before it reaches the target
+            const settledIndex =
+                targetIndexRef.current === null
+                    ? limitToOneSlideFromSettled(scrolledIndex)
+                    : scrolledIndex
+            if (settledIndex !== scrolledIndex) {
+                track.scrollTo({
+                    left: settledIndex * track.clientWidth,
+                    behavior: 'instant',
+                })
+            }
+            settleOn(settledIndex)
         }
 
         track.addEventListener('scroll', updateActiveIndex, { passive: true })
-        track.addEventListener('scrollend', syncWithScrollPosition)
+        track.addEventListener('scrollend', settleAtScrollEnd)
         return () => {
             track.removeEventListener('scroll', updateActiveIndex)
-            track.removeEventListener('scrollend', syncWithScrollPosition)
+            track.removeEventListener('scrollend', settleAtScrollEnd)
         }
     }, [trackRef])
 

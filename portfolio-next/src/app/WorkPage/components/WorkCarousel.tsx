@@ -76,7 +76,7 @@ export const WorkCarousel = ({
                 </div>
 
                 {slides.map(({ label }) => (
-                    <div key={label} className="w-full shrink-0 snap-start" />
+                    <div key={label} className="w-full shrink-0 snap-start snap-always" />
                 ))}
             </div>
 
