@@ -14,7 +14,6 @@ export const useActiveSlide = (trackRef: RefObject<HTMLElement | null>) => {
         const track = trackRef.current
         if (!track) return
 
-        settledIndexRef.current = getScrolledIndex(track)
         const browserFiresScrollEnd = 'onscrollend' in window
 
         const limitToOneSlideFromSettled = (index: number) => {
@@ -28,6 +27,8 @@ export const useActiveSlide = (trackRef: RefObject<HTMLElement | null>) => {
             settledIndexRef.current = index
             setActiveIndex(index)
         }
+
+        settleOn(getScrolledIndex(track))
 
         const updateActiveIndex = () => {
             const scrolledIndex = getScrolledIndex(track)
@@ -65,9 +66,11 @@ export const useActiveSlide = (trackRef: RefObject<HTMLElement | null>) => {
 
     const scrollToSlide = (index: number) => {
         const track = trackRef.current
-        if (!track || index === getScrolledIndex(track)) return
+        if (!track || index === activeIndex) return
 
-        targetIndexRef.current = index
+        const isTrackAtSlide = index === getScrolledIndex(track)
+        targetIndexRef.current = isTrackAtSlide ? null : index
+        if (isTrackAtSlide) settledIndexRef.current = index
         setActiveIndex(index)
         track.scrollTo({
             left: index * track.clientWidth,
