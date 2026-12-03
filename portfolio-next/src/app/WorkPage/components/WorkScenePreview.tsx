@@ -1,4 +1,5 @@
 import { ComponentType } from 'react'
+import { sceneBoxLayoutClassName } from '@/app/WorkPage/lib/slideLayout'
 
 type WorkScenePreviewProps = {
     Scene: ComponentType
@@ -6,7 +7,9 @@ type WorkScenePreviewProps = {
 
 export const WorkScenePreview = ({ Scene }: WorkScenePreviewProps) => {
     return (
-        <div className="relative order-last w-full overflow-clip border-primary-hairline [container-type:size] max-lg:aspect-[3/4] max-lg:max-h-[85svh] max-lg:scene-landscape:aspect-[3/2] lg:order-none lg:row-span-2 lg:h-full lg:min-h-[350px] lg:border-r">
+        <div
+            className={`relative overflow-clip border-transparent [container-type:size] ${sceneBoxLayoutClassName}`}
+        >
             <div className="absolute -inset-px">
                 <Scene />
             </div>
