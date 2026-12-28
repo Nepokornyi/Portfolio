@@ -7,6 +7,7 @@ import { workProjects } from './const'
 import { WorkDescription } from './components/WorkDescription'
 import { WorkImage } from './components/WorkImage'
 import { WorkScenePreview } from '@/app/WorkPage/components/WorkScenePreview'
+import { slideGridClassName } from '@/app/WorkPage/lib/slideLayout'
 import { WorkShowcase } from './components/WorkShowcase'
 
 export const WorkPage = () => {
@@ -24,7 +25,7 @@ export const WorkPage = () => {
                 projects={workProjects.map((project) => ({
                     title: project.title,
                     slide: (
-                        <div className="grid lg:grid-cols-2 h-full [container-type:inline-size]">
+                        <div className={slideGridClassName}>
                             {project.Scene ? (
                                 <WorkScenePreview Scene={project.Scene} />
                             ) : (

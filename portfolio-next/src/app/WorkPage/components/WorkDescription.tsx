@@ -12,7 +12,8 @@ export const WorkDescription = ({ project }: WorkDescriptionProps) => {
         <>
             <FlexContainer
                 flexDirection="flex-col"
-                className="h-full lg:border-b justify-center"
+                border=""
+                className="h-full lg:border-b border-transparent justify-center"
             >
                 <Text className="text-lg lg:text-4xl font-bold my-6 lg:my-8">
                     {project.title}
@@ -24,7 +25,8 @@ export const WorkDescription = ({ project }: WorkDescriptionProps) => {
 
             <FlexContainer
                 flexDirection="flex-col"
-                className="h-full border-b lg:border-b-0 justify-center pb-5 lg:py-10"
+                border=""
+                className="h-full border-b lg:border-b-0 border-transparent justify-center pb-5 lg:py-10"
             >
                 <Text className="text-sm md:text-base lg:text-xl underline pb-1 text-white">
                     Technologies:

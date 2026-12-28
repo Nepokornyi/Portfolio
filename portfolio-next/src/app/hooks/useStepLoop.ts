@@ -9,9 +9,10 @@ export const useStepLoop = (
     length: number,
     stepMs: number,
     holdMs: number,
+    isEnabled = true,
 ) => {
     const prefersReducedMotion = usePrefersReducedMotion()
-    const shouldAnimate = useShouldAnimate(containerRef)
+    const shouldAnimate = useShouldAnimate(containerRef) && isEnabled
     const [{ step, loop }, setProgress] = useState({ step: 0, loop: 0 })
 
     useEffect(() => {
